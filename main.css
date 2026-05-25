@@ -1,0 +1,217 @@
+:root {
+  /* 🎨 Safaricom / M-Pesa Inspired Palette */
+  --bg-dark: #0F3D0F;
+  --bg-mid: #1B5E20;
+  --accent: #43B02A;
+  --accent-hover: #2E8B20;
+  --accent-red: #EA1B25;
+  --header-bg: #000000; /* ✅ Pure solid black header */
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --text-light: #EAF5EA;
+  --text-muted: #B7D2B9;
+}
+
+/* ===== RESET & BASE ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--bg-dark), var(--bg-mid));
+  color: var(--text-light);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ================= HEADER ================= */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px; /* ✅ Slightly taller for better logo fit */
+  background-color: var(--header-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px; /* Balanced spacing */
+  z-index: 1200;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+
+/* ✅ LOGO — fills header height, solid black background */
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  background-color: var(--header-bg); /* ✅ Solid black background */
+}
+
+.logo-img {
+  height: 100%; /* ✅ Matches header height */
+  width: auto;
+  display: block;
+  object-fit: contain;
+  background-color: var(--header-bg); /* ✅ Eliminates visible image background */
+  border-radius: 0;
+  padding: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.05);
+  opacity: 0.95;
+}
+
+/* ================= NAVIGATION ================= */
+nav ul {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+}
+
+nav a {
+  color: #D7EFE0;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+nav a.active,
+nav a:hover {
+  color: var(--accent);
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  overflow: hidden;
+  padding-top: 80px; /* ✅ Adjusted for new header height */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 20;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  transform: translateY(-5%);
+}
+
+/* ✅ Updated hero heading to white with a soft Safaricom-style glow */
+.hero h2 {
+  font-size: 3rem;
+  color: #ffffff; /* White text */
+  margin-bottom: 12px;
+  text-shadow: 
+    0 0 8px rgba(255, 255, 255, 0.8),
+    0 0 18px rgba(67, 176, 42, 0.6); /* White + Green glow */
+}
+
+.hero p {
+  color: #ffffff;
+  font-size: 1.15rem;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+/* CTA Button */
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #041407;
+  padding: 12px 26px;
+  border-radius: 26px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(67, 176, 42, 0.25);
+  transition: all 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+  background: var(--accent-hover);
+}
+
+/* ================= DATA PREVIEW CARDS ================= */
+.data-preview {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 100px 24px;
+  flex-wrap: wrap;
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+.data-card {
+  background: #0A1A0A;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px;
+  width: 300px;
+  color: #E9F7EB;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.data-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.data-card h3 {
+  color: var(--accent);
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+}
+
+.data-card p {
+  color: #E3F4E3;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  padding: 22px;
+  text-align: center;
+  color: #000000;
+  background-color: #ffffff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 600px) {
+  header {
+    padding: 10px 24px;
+    height: 65px;
+  }
+
+  .hero {
+    padding-top: 70px;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .logo-img {
+    height: 100%;
+  }
+}
+
+
+

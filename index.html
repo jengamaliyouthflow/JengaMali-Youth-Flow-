@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JengaMali | Empowering Smart Youth Finance</title>
+
+  <!-- 🌿 External Styles -->
+  <link rel="stylesheet" href="main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="logo">
+      <img src="Assets/Money.png" alt="YouthFlow Kenya Logo" class="logo-img" />
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="dashboard.html">Insights</a></li>
+        <li><a href="learn.html">Learn & Grow</a></li>
+        <li><a href="opportunities.html">Opportunities</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="about.html">About & Partners</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <canvas id="animated-bg"></canvas>
+    <div class="hero-content">
+      <h2>Predict. Learn. Grow.</h2>
+      <p>
+        Harnessing data-driven insights to empower Kenyan youth with smarter
+        financial tools, analytics, and growth opportunities.
+      </p>
+      <a href="dashboard.html" class="cta">Explore Insights</a>
+    </div>
+  </section>
+
+  <!-- ================= DATA PREVIEW CARDS ================= -->
+  <section class="data-preview">
+    <div class="data-card">
+      <h3>💹 Market Insights</h3>
+      <p>Explore real-time youth economic trends and digital finance patterns across Kenya.</p>
+    </div>
+
+    <div class="data-card">
+      <h3>📊 Smart Analytics</h3>
+      <p>Track personal and national growth with interactive M-Pesa trend dashboards.</p>
+    </div>
+
+    <div class="data-card">
+      <h3>🎓 Learn & Earn</h3>
+      <p>Access financial learning modules to grow literacy and unlock digital opportunities.</p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <p>© 2025 YouthFlow Kenya | Built by Elisha & Co. | Data for Empowerment</p>
+  </footer>
+
+  <!-- ================= GLOWING DATA ANIMATION ================= -->
+  <script>
+    const canvas = document.getElementById("animated-bg");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const mouse = { x: width / 2, y: height / 2 };
+    const numSquares = window.innerWidth < 768 ? 400 : 800;
+    const connectDist = 150;
+    const squares = [];
+
+    // Create floating squares
+    for (let i = 0; i < numSquares; i++) {
+      squares.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        dx: (Math.random() - 0.5) * 0.8,
+        dy: (Math.random() - 0.5) * 0.8,
+        size: Math.random() * 3 + 1,
+      });
+    }
+
+    // Adjust on resize
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    // Track mouse
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    // Draw connecting lines
+    function drawLines() {
+      for (let i = 0; i < numSquares; i++) {
+        for (let j = i + 1; j < numSquares; j++) {
+          const dx = squares[i].x - squares[j].x;
+          const dy = squares[i].y - squares[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < connectDist) {
+            const alpha = 1 - dist / connectDist;
+            ctx.strokeStyle = `rgba(67, 176, 42, ${alpha * 0.25})`; // Safaricom green glow
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(squares[i].x, squares[i].y);
+            ctx.lineTo(squares[j].x, squares[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    // Animation loop
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      squares.forEach((sq) => {
+        const dx = mouse.x - sq.x;
+        const dy = mouse.y - sq.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const attractionRadius = 220;
+
+        if (dist < attractionRadius) {
+          const force = 0.002 * (1 - dist / attractionRadius);
+          sq.dx += dx * force;
+          sq.dy += dy * force;
+        }
+
+        sq.x += sq.dx;
+        sq.y += sq.dy;
+
+        if (sq.x > width) sq.x = 0;
+        if (sq.x < 0) sq.x = width;
+        if (sq.y > height) sq.y = 0;
+        if (sq.y < 0) sq.y = height;
+
+        ctx.fillStyle = `rgba(67, 176, 42, 0.75)`; // glowing green dots
+        ctx.fillRect(sq.x, sq.y, sq.size, sq.size);
+      });
+
+      drawLines();
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
